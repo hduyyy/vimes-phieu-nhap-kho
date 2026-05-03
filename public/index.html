@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Nhập Kho - VIMES</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PHIẾU NHẬP KHO</h1>
+        </div>
+
+        <form id="phieuNhapForm">
+            <div class="form-section">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="soPhieu">Số phiếu: <span class="required">*</span></label>
+                        <input type="text" id="soPhieu" name="soPhieu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ngayNhap">Ngày nhập: <span class="required">*</span></label>
+                        <input type="date" id="ngayNhap" name="ngayNhap" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="donVi">Đơn vị:</label>
+                        <input type="text" id="donVi" name="donVi">
+                    </div>
+                    <div class="form-group">
+                        <label for="boPhan">Bộ phận:</label>
+                        <input type="text" id="boPhan" name="boPhan">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="nhaCungCap">Nhà cung cấp: <span class="required">*</span></label>
+                        <input type="text" id="nhaCungCap" name="nhaCungCap" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nguoiGiao">Người giao:</label>
+                        <input type="text" id="nguoiGiao" name="nguoiGiao">
+                    </div>
+                    <div class="form-group">
+                        <label for="nguoiLapPhieu">Người lập phiếu: <span class="required">*</span></label>
+                        <input type="text" id="nguoiLapPhieu" name="nguoiLapPhieu" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="ghiChu">Ghi chú:</label>
+                        <textarea id="ghiChu" name="ghiChu" rows="2"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <h3>Chi tiết hàng hóa</h3>
+                <div class="table-controls">
+                    <button type="button" id="addRowBtn" class="btn btn-secondary">+ Thêm dòng</button>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table id="chiTietTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">STT</th>
+                                <th style="width: 120px;">Mã hàng <span class="required">*</span></th>
+                                <th style="width: 200px;">Tên hàng <span class="required">*</span></th>
+                                <th style="width: 80px;">Đơn vị <span class="required">*</span></th>
+                                <th style="width: 100px;">SL chứng từ <span class="required">*</span></th>
+                                <th style="width: 100px;">SL thực nhập <span class="required">*</span></th>
+                                <th style="width: 120px;">Đơn giá <span class="required">*</span></th>
+                                <th style="width: 150px;">Thành tiền</th>
+                                <th style="width: 80px;">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="chiTietBody">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="7" style="text-align: right; font-weight: bold;">Tổng cộng:</td>
+                                <td id="tongTien" style="font-weight: bold;">0</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Lưu phiếu nhập</button>
+                <button type="button" id="resetBtn" class="btn btn-secondary">Làm mới</button>
+            </div>
+        </form>
+
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
